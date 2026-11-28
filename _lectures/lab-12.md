@@ -19,6 +19,10 @@ links:
       view_url: https://hertie-nlp-f2026.github.io/files/materials/labs/12_session-12/NLP_Lab12_Slides.pdf
       name: "NLP_Lab12_Slides.pdf"
       section: "lab"
+    - url: https://github.com/hertie-nlp-f2026/materials/blob/main/labs/12_session-12/NLP_Lab_12.html
+      view_url: https://hertie-nlp-f2026.github.io/files/materials/labs/12_session-12/NLP_Lab_12.html
+      name: "NLP_Lab_12.html"
+      section: "lab"
     - url: https://github.com/hertie-nlp-f2026/materials/blob/main/labs/12_session-12/NLP_Lab_12_activity.ipynb
       name: "NLP_Lab_12_activity.ipynb"
       section: "lab"
