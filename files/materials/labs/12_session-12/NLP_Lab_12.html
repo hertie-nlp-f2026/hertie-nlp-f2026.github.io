@@ -2422,9 +2422,9 @@ window.Quarto = {
   <li><a href="#fine-tune-encoder" id="toc-fine-tune-encoder" class="nav-link" data-scroll-target="#fine-tune-encoder">2. Fine-Tune Encoder</a>
   <ul class="collapse">
   <li><a href="#baseline-untrained-head" id="toc-baseline-untrained-head" class="nav-link" data-scroll-target="#baseline-untrained-head">2.0 Baseline: Untrained Head</a></li>
-  <li><a href="#freeze-body-train-head" id="toc-freeze-body-train-head" class="nav-link" data-scroll-target="#freeze-body-train-head">2.1: Freeze Body, Train Head</a></li>
-  <li><a href="#freeze-body-train-lora-and-head" id="toc-freeze-body-train-lora-and-head" class="nav-link" data-scroll-target="#freeze-body-train-lora-and-head">2.2: Freeze Body, Train LoRA and Head</a></li>
-  <li><a href="#fine-tune-end-to-end" id="toc-fine-tune-end-to-end" class="nav-link" data-scroll-target="#fine-tune-end-to-end">2.3: Fine-Tune End-to-End</a></li>
+  <li><a href="#freeze-body-train-head" id="toc-freeze-body-train-head" class="nav-link" data-scroll-target="#freeze-body-train-head">2.1 Freeze Body, Train Head</a></li>
+  <li><a href="#freeze-body-train-lora-and-head" id="toc-freeze-body-train-lora-and-head" class="nav-link" data-scroll-target="#freeze-body-train-lora-and-head">2.2 Freeze Body, Train LoRA and Head</a></li>
+  <li><a href="#fine-tune-end-to-end" id="toc-fine-tune-end-to-end" class="nav-link" data-scroll-target="#fine-tune-end-to-end">2.3 Fine-Tune End-to-End</a></li>
   </ul></li>
   <li><a href="#setup-decoder" id="toc-setup-decoder" class="nav-link" data-scroll-target="#setup-decoder">3. Setup Decoder</a>
   <ul class="collapse">
@@ -2434,7 +2434,7 @@ window.Quarto = {
   <li><a href="#setup-trainer-1" id="toc-setup-trainer-1" class="nav-link" data-scroll-target="#setup-trainer-1">3.4 Setup Trainer</a></li>
   <li><a href="#setup-evaluation-pipeline-1" id="toc-setup-evaluation-pipeline-1" class="nav-link" data-scroll-target="#setup-evaluation-pipeline-1">3.5 Setup Evaluation (Pipeline)</a></li>
   </ul></li>
-  <li><a href="#fine-tune-decoder" id="toc-fine-tune-decoder" class="nav-link" data-scroll-target="#fine-tune-decoder">4, Fine-Tune Decoder</a>
+  <li><a href="#fine-tune-decoder" id="toc-fine-tune-decoder" class="nav-link" data-scroll-target="#fine-tune-decoder">4. Fine-Tune Decoder</a>
   <ul class="collapse">
   <li><a href="#baseline-untrained-head-1" id="toc-baseline-untrained-head-1" class="nav-link" data-scroll-target="#baseline-untrained-head-1">4.0 Baseline: Untrained Head</a></li>
   <li><a href="#freeze-body-train-head-1" id="toc-freeze-body-train-head-1" class="nav-link" data-scroll-target="#freeze-body-train-head-1">4.1 Freeze Body, Train Head</a></li>
@@ -2946,7 +2946,7 @@ Last tokens: [&#39;[PAD]&#39;, &#39;[PAD]&#39;, &#39;[PAD]&#39;, &#39;[PAD]&#39;
 </section>
 </section>
 <section id="freeze-body-train-head" class="level2">
-<h2 class="anchored" data-anchor-id="freeze-body-train-head">2.1: Freeze Body, Train Head</h2>
+<h2 class="anchored" data-anchor-id="freeze-body-train-head">2.1 Freeze Body, Train Head</h2>
 <p>Our first experiment beyond the baseline is the fine-tuning approach which trains the smallest amount of parameters: freezing the pre-trained body and only training the newly attached <code>classifier</code> head.</p>
 <p>We can see the unfreezing the classifier results in 258 trainable parameters based on: - a hidden embedding dimensionality of 128 - <span class="math inline">\(*\)</span> 2 outputs - <span class="math inline">\(+\)</span> 2 biases</p>
 <div id="9f027b5d-357b-4868-a04e-423b69fc38aa" class="cell" data-execution_count="47">
@@ -3163,7 +3163,7 @@ Trainable Parameters: 258 (0.000059)</code></pre>
 </section>
 </section>
 <section id="freeze-body-train-lora-and-head" class="level2">
-<h2 class="anchored" data-anchor-id="freeze-body-train-lora-and-head">2.2: Freeze Body, Train LoRA and Head</h2>
+<h2 class="anchored" data-anchor-id="freeze-body-train-lora-and-head">2.2 Freeze Body, Train LoRA and Head</h2>
 <p>In our second experiment, we use the <a href="https://huggingface.co/docs/peft/index">PEFT</a> libary to add <a href="https://huggingface.co/learn/llm-course/chapter11/4">Low Rank Adaptation</a> (LoRA) matrices around parts of the still-frozen body: query, key, value, and dense (feed-forward) matrices. We can:</p>
 <ul>
 <li>Verify that we properly added the adapter by listing the <code>named_modules()</code> before and after, and also</li>
@@ -3443,7 +3443,7 @@ Starting fine-tuning...</code></pre>
 </section>
 </section>
 <section id="fine-tune-end-to-end" class="level2">
-<h2 class="anchored" data-anchor-id="fine-tune-end-to-end">2.3: Fine-Tune End-to-End</h2>
+<h2 class="anchored" data-anchor-id="fine-tune-end-to-end">2.3 Fine-Tune End-to-End</h2>
 <p>Lastly for our encoder, we unfreeze all parameters and fine-tune both the body and the head “end-to-end”.</p>
 <div id="f61f5b9f-08b7-4767-b659-60e550c5f2c1" class="cell" data-execution_count="62">
 <details class="code-fold">
@@ -3931,7 +3931,7 @@ Last tokens: [&#39;Ġclose&#39;, &#39;Ġby&#39;, &#39;.&#39;, &#39;ĠWhat&#39;, 
 </section>
 </section>
 <section id="fine-tune-decoder" class="level1">
-<h1>4, Fine-Tune Decoder</h1>
+<h1>4. Fine-Tune Decoder</h1>
 <section id="baseline-untrained-head-1" class="level2">
 <h2 class="anchored" data-anchor-id="baseline-untrained-head-1">4.0 Baseline: Untrained Head</h2>
 <p>Input your own text and see how well the pre-trained model can generate text from this input.</p>
